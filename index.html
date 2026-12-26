@@ -35,9 +35,31 @@
             letter-spacing: 1px;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         header p {
             font-size: 1.2rem;
             opacity: 0.9;
+        }
+
+        .header-cta {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: white;
+            color: #007bff;
+            font-weight: 600;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .header-cta:hover {
+            text-decoration: none;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
         }
 
         section {
@@ -114,6 +136,324 @@
             height: 24px;
         }
 
+        /* ==== Mask Detector AI Demo ==== */
+        #mask-detector [hidden] {
+            display: none !important;
+        }
+
+        .md-subtitle {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .md-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .md-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .md-dropzone {
+            border: 2px dashed #7ab8ff;
+            border-radius: 16px;
+            background: #f5f9ff;
+            padding: 28px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            outline: none;
+        }
+
+        .md-dropzone:hover,
+        .md-dropzone:focus-visible,
+        .md-dropzone.md-dragover {
+            border-color: #007bff;
+            background: #e8f2ff;
+        }
+
+        .md-drop-icon {
+            font-size: 2.2rem;
+            margin-bottom: 6px;
+        }
+
+        .md-drop-title {
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 4px;
+        }
+
+        .md-drop-hint {
+            font-size: 0.85rem;
+            color: #5f6f85;
+            margin-bottom: 12px;
+        }
+
+        .md-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .md-btn-row.md-left {
+            justify-content: flex-start;
+        }
+
+        .md-btn {
+            border: 1px solid #cce0ff;
+            background: #f5f9ff;
+            color: #0056b3;
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .md-btn:hover:not(:disabled) {
+            background: #e2eeff;
+            transform: translateY(-1px);
+        }
+
+        .md-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .md-btn-primary {
+            background: linear-gradient(135deg, #007bff, #00a8ff);
+            color: white;
+            border-color: transparent;
+        }
+
+        .md-btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #0069d9, #0095e6);
+        }
+
+        .md-webcam-wrap {
+            background: #0f172a;
+            border-radius: 14px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .md-webcam-wrap video {
+            width: 100%;
+            border-radius: 10px;
+            max-height: 280px;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .md-controls {
+            background: #f8fbff;
+            border: 1px solid #dce6ff;
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .md-slider-row label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .md-slider-row input[type="range"] {
+            width: 100%;
+            accent-color: #007bff;
+            cursor: pointer;
+        }
+
+        .md-progress-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .md-progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e6eef8;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .md-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #007bff, #00c3ff);
+            transition: width 0.15s ease;
+        }
+
+        .md-progress-text {
+            font-size: 0.85rem;
+            color: #4b5d73;
+        }
+
+        .md-status {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            border: 1px solid #dce6ff;
+            background: #f5f9ff;
+            color: #1e3a5f;
+        }
+
+        .md-status-success {
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+            color: #166534;
+        }
+
+        .md-status-error {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+
+        .md-canvas-wrap {
+            background: #f5f9ff;
+            border: 1px solid #dce6ff;
+            border-radius: 16px;
+            min-height: 290px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        .md-canvas-wrap canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .md-canvas-placeholder {
+            color: #6b7d93;
+            font-size: 0.95rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .md-stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .md-stat-card {
+            background: #f8fbff;
+            border: 1px solid #dce6ff;
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .md-stat-label {
+            font-size: 0.74rem;
+            color: #5f6f85;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .md-stat-value {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #1e3a5f;
+            white-space: nowrap;
+        }
+
+        .md-stat-value.mask {
+            color: #16a34a;
+        }
+
+        .md-stat-value.nomask {
+            color: #dc2626;
+        }
+
+        .md-table-wrap {
+            margin-top: 18px;
+            overflow-x: auto;
+            border: 1px solid #dce6ff;
+            border-radius: 12px;
+        }
+
+        .md-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .md-table th,
+        .md-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #ebf1fb;
+        }
+
+        .md-table th {
+            background: #f5f9ff;
+            color: #1e3a5f;
+            font-weight: 600;
+        }
+
+        .md-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .md-empty-cell {
+            text-align: center !important;
+            color: #6b7d93;
+            padding: 18px !important;
+        }
+
+        .md-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .md-badge-mask {
+            background: #16a34a;
+        }
+
+        .md-badge-nomask {
+            background: #dc2626;
+        }
+
+        .md-badge-other {
+            background: #d97706;
+        }
+
+        .md-privacy-note {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #5f6f85;
+            margin-bottom: 0;
+        }
+
         @media (max-width: 768px) {
             body {
                 padding: 0 5%;
@@ -130,6 +470,14 @@
             .contact-list {
                 flex-direction: column;
             }
+
+            .md-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .md-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
     </style>
 </head>
@@ -138,6 +486,7 @@
     <header>
         <h1>Hi! I'm Nguyen Binh Phu</h1>
         <p>Welcome to my personal website 👋</p>
+        <a href="#mask-detector" class="header-cta">Thử demo AI: Nhận diện khẩu trang ↓</a>
     </header>
 
     <section>
@@ -157,6 +506,132 @@
             <li>IELTS 7.0 (Reading 8.0, Writing 7.0) - 2023</li>
             <li>Top 6% Scholarship for Computer Science major (1st semester)</li>
         </ul>
+    </section>
+
+    <!-- AI Face Mask Detection Demo -->
+    <section id="mask-detector">
+        <h2>AI Demo: Nhận diện đeo khẩu trang (YOLO26s)</h2>
+        <p class="md-subtitle">
+            Kéo-thả ảnh, chọn tệp, dán từ clipboard (<strong>Ctrl+V</strong>) hoặc chụp từ webcam để phát hiện
+            <strong>Đeo khẩu trang</strong> / <strong>Không đeo khẩu trang</strong> trực tiếp trên trình duyệt.
+        </p>
+
+        <div class="md-grid">
+            <!-- Input & controls -->
+            <div class="md-panel">
+                <div id="md-dropzone" class="md-dropzone" role="button" tabindex="0" aria-label="Kéo-thả hoặc chọn ảnh">
+                    <div class="md-drop-icon">😷</div>
+                    <p class="md-drop-title">Kéo-thả ảnh vào đây</p>
+                    <p class="md-drop-hint">Hỗ trợ JPG, PNG, WEBP — hoặc dán ảnh trực tiếp bằng Ctrl+V</p>
+                    <input id="md-file-input" type="file" accept="image/*" hidden>
+                    <div class="md-btn-row">
+                        <button type="button" id="md-pick-btn" class="md-btn md-btn-primary">Chọn ảnh từ máy</button>
+                    </div>
+                </div>
+
+                <div class="md-btn-row md-left">
+                    <button type="button" id="md-webcam-btn" class="md-btn">📷 Mở Webcam</button>
+                    <button type="button" id="md-load-model-btn" class="md-btn">Tải sẵn model</button>
+                    <button type="button" id="md-clear-btn" class="md-btn">Xóa ảnh</button>
+                </div>
+
+                <div id="md-webcam-wrap" class="md-webcam-wrap" hidden>
+                    <video id="md-video" autoplay playsinline muted></video>
+                    <div class="md-btn-row">
+                        <button type="button" id="md-capture-btn" class="md-btn md-btn-primary">Chụp &amp; Nhận diện</button>
+                        <button type="button" id="md-stop-cam-btn" class="md-btn">Hủy</button>
+                    </div>
+                </div>
+
+                <div class="md-controls">
+                    <div class="md-slider-row">
+                        <label for="md-conf">
+                            <span>Độ tin cậy tối thiểu (Confidence)</span>
+                            <span id="md-conf-val">0.40</span>
+                        </label>
+                        <input id="md-conf" type="range" min="0.10" max="0.95" step="0.05" value="0.40">
+                    </div>
+                    <div class="md-slider-row">
+                        <label for="md-iou">
+                            <span>Ngưỡng IoU (NMS)</span>
+                            <span id="md-iou-val">0.45</span>
+                        </label>
+                        <input id="md-iou" type="range" min="0.10" max="0.95" step="0.05" value="0.45">
+                    </div>
+                </div>
+
+                <div id="md-progress-wrap" class="md-progress-wrap" hidden>
+                    <div class="md-progress-track">
+                        <div id="md-progress-bar" class="md-progress-bar"></div>
+                    </div>
+                    <span id="md-progress-text" class="md-progress-text">Đang tải model...</span>
+                </div>
+
+                <div id="md-status" class="md-status">
+                    Chưa tải model. Model (~36 MB) sẽ tự động tải khi bạn chọn ảnh đầu tiên.
+                </div>
+            </div>
+
+            <!-- Output & stats -->
+            <div class="md-panel">
+                <div class="md-canvas-wrap">
+                    <canvas id="md-canvas" hidden></canvas>
+                    <p id="md-canvas-placeholder" class="md-canvas-placeholder">
+                        Ảnh kết quả có vẽ khung nhận diện sẽ hiển thị tại đây.
+                    </p>
+                </div>
+
+                <div class="md-btn-row md-left">
+                    <button type="button" id="md-download-btn" class="md-btn md-btn-primary" disabled>⬇ Tải ảnh kết quả</button>
+                </div>
+
+                <div class="md-stats">
+                    <div class="md-stat-card">
+                        <span class="md-stat-label">Tổng phát hiện</span>
+                        <span id="md-stat-total" class="md-stat-value">—</span>
+                    </div>
+                    <div class="md-stat-card">
+                        <span class="md-stat-label">Đeo khẩu trang</span>
+                        <span id="md-stat-mask" class="md-stat-value mask">—</span>
+                    </div>
+                    <div class="md-stat-card">
+                        <span class="md-stat-label">Không đeo</span>
+                        <span id="md-stat-nomask" class="md-stat-value nomask">—</span>
+                    </div>
+                    <div class="md-stat-card">
+                        <span class="md-stat-label">Tỷ lệ tuân thủ</span>
+                        <span id="md-stat-ratio" class="md-stat-value">—</span>
+                    </div>
+                    <div class="md-stat-card">
+                        <span class="md-stat-label">Thời gian</span>
+                        <span id="md-stat-time" class="md-stat-value">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="md-table-wrap">
+            <table class="md-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Trạng thái</th>
+                        <th>Nhãn gốc</th>
+                        <th>Độ tin cậy</th>
+                        <th>Tọa độ (x1, y1, x2, y2)</th>
+                    </tr>
+                </thead>
+                <tbody id="md-table-body">
+                    <tr id="md-empty-row">
+                        <td colspan="5" class="md-empty-cell">Chưa có dữ liệu. Hãy tải một ảnh lên để xem kết quả.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="md-privacy-note">
+            🔒 100% xử lý cục bộ trên trình duyệt bằng <strong>ONNX Runtime Web (WASM)</strong> — ảnh của bạn không được gửi lên bất kỳ server nào.
+        </p>
     </section>
 
     <!-- ✅ Contact Section -->
@@ -184,5 +659,7 @@
         <p>© 2025 Nguyen Binh Phu | <a href="mailto:24521356@gm.uit.edu.vn">Contact me</a></p>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.wasm.min.js" defer></script>
+    <script src="./mask-detector.js" defer></script>
 </body>
 </html>
